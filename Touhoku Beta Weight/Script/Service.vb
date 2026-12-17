@@ -1,90 +1,88 @@
-﻿Imports Microsoft.Office.Interop.Excel
-
-Friend Module Service
+﻿Friend Module Service
     ''' <summary>
     ''' Weight Touhoku Beta.
     ''' </summary>
-    ''' <param name="xlApp">Excel Application.</param>
-    Friend Sub WtTouhokuBeta(xlApp As Application)
+    ''' <param name="plan">Cells to write.</param>
+    Friend Sub WtTouhokuBeta(plan As WritePlan)
         ' Fare
         Dim truck2Ton = HdrYNQ(vbTab & vbTab & "運賃 (2トン車): ")
-        Fare(xlApp, truck2Ton)
+        Fare(plan, truck2Ton)
         ' Unit GL-300
         Dim gl300 = HdrYNQ(vbTab & vbTab & "外周深GL-300: ")
-        Unit300(xlApp, gl300)
+        Unit300(plan, gl300)
         ' Unit GL-150
         HdrWrng(vbTab & vbTab & "外周/内周GL-150" & vbCrLf)
-        Unit150(xlApp)
+        Unit150(plan)
         ' Unit GL-300/+30
-        Unit300Cut(xlApp, HdrYNQ(vbTab & vbTab & "外周深GL-300/+30: "))
+        Unit300Cut(plan, HdrYNQ(vbTab & vbTab & "外周深GL-300/+30: "))
         ' Unit GL-400
-        Unit400(xlApp, HdrYNQ(vbTab & vbTab & "外周深GL-400: "))
+        Unit400(plan, HdrYNQ(vbTab & vbTab & "外周深GL-400: "))
         ' Unit GL-500
-        Unit500(xlApp, HdrYNQ(vbTab & vbTab & "外周深GL-500: "))
+        Unit500(plan, HdrYNQ(vbTab & vbTab & "外周深GL-500: "))
         ' Unit GL-500/+30
-        Unit500Cut(xlApp, HdrYNQ(vbTab & vbTab & "外周深GL-500/+30: "))
+        Unit500Cut(plan, HdrYNQ(vbTab & vbTab & "外周深GL-500/+30: "))
         ' Unit GL-600
-        Unit600(xlApp, HdrYNQ(vbTab & vbTab & "外周深GL-600: "))
+        Unit600(plan, HdrYNQ(vbTab & vbTab & "外周深GL-600: "))
         ' Unit GL-700
-        Unit700(xlApp, HdrYNQ(vbTab & vbTab & "外周深GL-700: "))
+        Unit700(plan, HdrYNQ(vbTab & vbTab & "外周深GL-700: "))
         ' Unit Garage GL-300
-        Unit300Gar(xlApp, HdrYNQ(vbTab & vbTab & "ガレージ外周GL-300: "))
+        Unit300Gar(plan, HdrYNQ(vbTab & vbTab & "ガレージ外周GL-300: "))
         ' Slab unit
         Dim unitSlab = HdrYNQ(vbTab & vbTab & "スラブユニット: ")
-        SlabUnit(xlApp, unitSlab)
+        SlabUnit(plan, unitSlab)
         ' Electric water heater
-        ElecWtrHtr(xlApp, HdrDInp(vbTab & vbTab & "電気温水器: "))
+        ElecWtrHtr(plan, HdrNInp(vbTab & vbTab & "電気温水器: "))
         ' Sleeve
-        Sleeve(xlApp, gl300, unitSlab)
+        Sleeve(plan, gl300, unitSlab)
         ' Straight joint
         HdrWrng(vbTab & vbTab & "ストレート" & vbCrLf)
-        JtStr(xlApp)
+        JtStr(plan)
         ' Corner joint
         HdrWrng(vbTab & vbTab & "コーナー" & vbCrLf)
-        JtCor(xlApp)
+        JtCor(plan)
         ' Long corner
-        LongCor(xlApp, HdrYNQ(vbTab & vbTab & "ロングコーナー: "))
+        LongCor(plan, HdrYNQ(vbTab & vbTab & "ロングコーナー: "))
         ' Edge
-        Edge(xlApp, HdrYNQ(vbTab & vbTab & "端部 (D16): "))
+        Edge(plan, HdrYNQ(vbTab & vbTab & "端部 (D16): "))
         ' Crank
-        Crank(xlApp, HdrYNQ(vbTab & vbTab & "クランク: "))
+        Crank(plan, HdrYNQ(vbTab & vbTab & "クランク: "))
         ' U type
-        PubDVal(xlApp, "BA182", HdrDInp(vbTab & vbTab & "コ型 (D16[750×920×750]): "))
+        plan.SetCount("BA182", HdrNInp(vbTab & vbTab & "コ型 (D16[750×920×750]): "))
         ' Island
-        Island(xlApp, HdrYNQ(vbTab & vbTab & "島 (D16): "))
+        Island(plan, HdrYNQ(vbTab & vbTab & "島 (D16): "))
         ' Straight
-        Straight(xlApp, HdrYNQ(vbTab & vbTab & "ストレート (D16): "))
+        Straight(plan, HdrYNQ(vbTab & vbTab & "ストレート (D16): "))
         ' Cap tire
-        CapTire(xlApp, HdrYNQ(vbTab & vbTab & "キャップタイヤ (320): "))
+        CapTire(plan, HdrYNQ(vbTab & vbTab & "キャップタイヤ (320): "))
         ' Haunch
-        Haunch(xlApp, HdrYNQ(vbTab & vbTab & "ハンチ (D16): "))
+        Haunch(plan, HdrYNQ(vbTab & vbTab & "ハンチ (D16): "))
         ' Corner 135 degree
-        Corner135deg(xlApp, HdrYNQ(vbTab & vbTab & "コーナー(曲 135°): "))
+        Corner135deg(plan, HdrYNQ(vbTab & vbTab & "コーナー(曲 135°): "))
         ' Hook
         HdrWrng(vbTab & vbTab & "フック (D10)" & vbCrLf)
-        Hook(xlApp)
+        Hook(plan)
         ' Corner 3D
-        Corner3d(xlApp, HdrYNQ(vbTab & vbTab & "コーナー3 (D16): "))
+        Corner3d(plan, HdrYNQ(vbTab & vbTab & "コーナー3 (D16): "))
         ' Crank 3D
-        Crank3d(xlApp, HdrYNQ(vbTab & vbTab & "クランク3 (D16): "))
+        Crank3d(plan, HdrYNQ(vbTab & vbTab & "クランク3 (D16): "))
         ' U type 3D
-        PubDModVal(xlApp, "198", "（コノ字３右）", "750×920×460×390", 4.1, HdrDInp(vbTab & vbTab & "コ型3右 (D16[750×920×460×390]): "))
+        plan.SetRebar("198", "（コノ字３右）", "750×920×460×390", 4.1, HdrNInp(vbTab & vbTab & "コ型3右 (D16[750×920×460×390]): "))
         ' M type
-        MType(xlApp, HdrYNQ(vbTab & vbTab & "M型 (D16): "))
+        MType(plan, HdrYNQ(vbTab & vbTab & "M型 (D16): "))
         ' Bending 135 degree
-        PubDModVal(xlApp, "213", "750×曲（H80）×460×750", 3.4, HdrDInp(vbTab & vbTab & "曲 (135°[D16{750×H80×460×750}]): "))
+        plan.SetRebar("213", "750×曲（H80）×460×750", 3.4, HdrNInp(vbTab & vbTab & "曲 (135°[D16{750×H80×460×750}]): "))
         ' Main reinforcement
-        MainReinf(xlApp, HdrYNQ(vbTab & vbTab & "主筋補強 (D10): "))
+        MainReinf(plan, HdrYNQ(vbTab & vbTab & "主筋補強 (D10): "))
         ' Slab bending
-        SlabBndg(xlApp, unitSlab, truck2Ton)
+        SlabBndg(plan, unitSlab, truck2Ton)
         ' Slab straight
-        SlabStr(xlApp, unitSlab, truck2Ton)
+        SlabStr(plan, unitSlab, truck2Ton)
         ' Slab reinforcement bending
-        SlabReinfBndg(xlApp, HdrYNQ(vbTab & vbTab & "スラブ補強曲 (D10): "), truck2Ton)
+        SlabReinfBndg(plan, HdrYNQ(vbTab & vbTab & "スラブ補強曲 (D10): "), truck2Ton)
         ' Slab reinforcement straight
-        SlabReinfStr(xlApp, HdrYNQ(vbTab & vbTab & "スラブ補強直 (D10): "), truck2Ton)
+        SlabReinfStr(plan, HdrYNQ(vbTab & vbTab & "スラブ補強直 (D10): "), truck2Ton)
         ' Parts
         HdrWrng(vbTab & vbTab & "副資材リスト" & vbCrLf)
-        Parts(xlApp)
+        Parts(plan)
     End Sub
 End Module
